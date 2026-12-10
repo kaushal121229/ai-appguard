@@ -1,0 +1,16 @@
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+
+# Local SQLite database & runtime artifacts
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+backend/database/appguard.sqlite
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db

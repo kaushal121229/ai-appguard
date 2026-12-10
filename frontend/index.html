@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI AppGuard | Security Operations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN AND REGISTRATION -->
+<div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+        <div class="brand auth-brand">
+            <div class="brand-icon">⬡</div>
+            <div>AI<span>APPGUARD</span></div>
+        </div>
+
+        <div id="loginPanel">
+            <p class="eyebrow">SECURE WORKSPACE ACCESS</p>
+            <h1>Welcome Back<span class="green-dot">.</span></h1>
+            <p class="subtitle">Sign in to your AI AppGuard dashboard.</p>
+            <form id="loginForm">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+                <button type="submit" class="primary-button auth-button">SIGN IN</button>
+                <button type="button" class="secondary-button auth-button" id="quickDemoAuthBtn" style="margin-top:10px;">⚡ QUICK DEMO ACCESS</button>
+            </form>
+            <p class="auth-switch">New to AppGuard?
+                <button type="button" id="showRegister">Create Account</button>
+            </p>
+            <p id="loginMessage" class="auth-message" aria-live="polite"></p>
+        </div>
+
+        <div id="registerPanel" style="display:none;">
+            <p class="eyebrow">CREATE YOUR WORKSPACE</p>
+            <h1>Get Started<span class="green-dot">.</span></h1>
+            <p class="subtitle">Create your demo user profile.</p>
+           
+            <form id="registerForm">
+
+                <label for="registerName">Full Name</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Your name"
+                    minlength="2"
+                    maxlength="80"
+                    required
+                >
+
+                <label for="registerEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="registerDOB">Date of Birth</label>
+                <input
+                    type="date"
+                    id="registerDOB"
+                    required
+                >
+
+                <label for="registerPassword">Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="At least 8 characters"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <div class="terms-container">
+                    <label class="terms-label">
+                        <input
+                            type="checkbox"
+                            id="termsAccepted"
+                            required
+                        >
+                        <span>
+                            I agree to the
+                            <a href="#" id="termsLink">Terms and Conditions</a>
+                            and Privacy Policy.
+                        </span>
+                    </label>
+                </div>
+
+                <button
+                    type="submit"
+                    class="primary-button auth-button"
+                >
+                    CREATE ACCOUNT
+                </button>
+            </form>
+
+            <p class="auth-switch">Already have a profile?
+                <button type="button" id="showLogin">Sign In</button>
+            </p>
+            <p id="registerMessage" class="auth-message" role="status" aria-live="polite"></p>
+        </div>
+
+        <p class="auth-demo-note">
+            Connected to AI AppGuard Backend API for account authentication,
+            app link &amp; APKG verification, and live AI reliability testing.
+        </p>
+    </div>
+</div>
+
+<div class="app" id="appShell">
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">⬡</div>
+        <div>AI<span>APPGUARD</span></div>
+    </div>
+
+    <div class="workspace">
+        <span class="label">WORKSPACE</span>
+        <div class="workspace-box">
+            <div class="workspace-avatar">D</div>
+            <div>
+                <strong>Development Team</strong>
+                <small>Personal workspace</small>
+            </div>
+            <span class="arrow">⌄</span>
+        </div>
+    </div>
+
+    <nav>
+        <span class="label">MONITORING</span>
+        <a class="nav-link active" href="#" data-page="Overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#" data-page="AI Applications"><span>◈</span> AI Applications</a>
+        <a class="nav-link" href="#" data-page="Test Center"><span>⌘</span> Test Center</a>
+        <a class="nav-link" href="#" data-page="APK and Link Test"><span>⚓</span> APK &amp; Link Test</a>
+        <span class="label nav-gap">SECURITY & ANALYSIS</span>
+        <a class="nav-link" href="#" data-page="Quality Analysis"><span>⬡</span> Quality Analysis</a>
+        <a class="nav-link" href="#" data-page="Safety Scanner"><span>⛨</span> Safety Scanner</a>
+        <a class="nav-link" href="#" data-page="Performance"><span>⌁</span> Performance</a>
+        <a class="nav-link" href="#" data-page="Reports"><span>▤</span> Reports</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a class="nav-link" href="#" data-page="Settings"><span>⚙</span> Settings</a>
+        <div class="user">
+            <div class="user-avatar" id="sidebarAvatar">AD</div>
+            <div>
+                <strong id="sidebarUserName">Administrator</strong>
+                <small id="sidebarUserRole">Project Owner</small>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<main class="main-content">
+<header class="topbar">
+    <div class="breadcrumb" id="breadcrumb">APPGUARD <span>/</span> OVERVIEW</div>
+    <div class="top-actions">
+        <div class="system-status"><i></i> SYSTEM ONLINE</div>
+        <div class="notif-menu" id="notifMenu">
+            <button class="notification" id="notifBtn" type="button" aria-label="Notifications" aria-expanded="false">🔔</button>
+            <div class="profile-dropdown notif-dropdown" id="notifDropdown" hidden>
+                <div class="notif-header"><strong>Recent Activity</strong></div>
+                <hr>
+                <div id="notifList" class="notif-list"><small>No recent alerts yet.</small></div>
+            </div>
+        </div>
+        <div class="profile-menu" id="profileMenu">
+    <button class="top-avatar" id="topAvatar"
+            type="button" aria-expanded="false"
+            aria-label="Open profile">
+        AD
+    </button>
+<!-- top avatar profile  -->
+    <div class="profile-dropdown" id="profileDropdown" hidden>
+        <div class="profile-info">
+            <div class="profile-avatar-large" id="dropdownAvatar">AD</div>
+            <div>
+                <strong id="dropdownName">User Name</strong>
+                <small id="dropdownEmail">user@email.com</small>
+            </div>
+        </div>
+
+        <hr>
+
+        <button type="button" id="viewProfileBtn">
+            👤 My Profile
+        </button>
+
+        <button type="button" id="profileSettingsBtn">
+            ⚙️ Settings
+        </button>
+
+        <button type="button" id="profileLogoutBtn">
+            ↪ Logout
+        </button>
+    </div>
+</div>
+    </div>
+</header>
+
+<div class="page-view active" id="page-Overview">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">SECURITY OPERATIONS CENTER</p>
+            <h1>AI Security Dashboard<span class="green-dot">.</span></h1>
+            <p class="subtitle">Monitor, test and secure your AI applications.</p>
+        </div>
+        <div class="form-actions" style="margin-top:0;">
+            <button class="secondary-button" id="overviewApkLinkBtn" type="button">⚓ APK &amp; LINK TEST</button>
+            <button class="primary-button" id="runTestsBtn"><span>▶</span> RUN AI TESTS</button>
+        </div>
+    </section>
+
+    <section class="project-banner">
+        <div class="project-info">
+            <div class="project-icon">⬡</div>
+            <div>
+                <span class="project-label">ACTIVE APPLICATION</span>
+                <h2 id="activeAppName">Customer Support AI</h2>
+                <p id="activeAppMeta">Environment: Loading from backend...</p>
+            </div>
+        </div>
+        <div class="project-status" id="activeAppStatus"><i></i> MONITORING READY</div>
+    </section>
+
+    <section class="live-progress-panel" id="liveTestingBanner" style="display:none;">
+        <div class="live-progress-top">
+            <strong id="liveProgressTitle"><i></i> TESTING IN PROGRESS...</strong>
+            <span id="liveProgressCount">0 / 0</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="liveProgressBar"></div></div>
+        <small id="liveProgressCurrent">Preparing test suite...</small>
+    </section>
+
+    <section class="section-heading">
+        <div>
+            <h2>Reliability intelligence</h2>
+            <p>Real-time evaluation metrics and test statistics.</p>
+        </div>
+        <span class="period">ALL TIME ⌄</span>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-top"><span>TOTAL TESTS</span><div class="stat-icon cyan">▤</div></div>
+            <h3 id="totalTests">0</h3><p>Executed test cases</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top"><span>PASSED TESTS</span><div class="stat-icon green">✓</div></div>
+            <h3 id="passedTests">0</h3><p>Successful evaluations</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top"><span>FAILED TESTS</span><div class="stat-icon red">!</div></div>
+            <h3 id="failedTests">0</h3><p>Issues detected</p>
+        </div>
+        <div class="stat-card score-card">
+            <div class="stat-top"><span>RELIABILITY SCORE</span><div class="stat-icon purple">◉</div></div>
+            <h3 id="reliabilityScore">--</h3><p>Overall demo score</p>
+        </div>
+    </section>
+
+    <section class="panel chart-panel">
+        <div class="panel-heading">
+            <div><h2>Test Performance Analytics</h2><p>Passed and failed test distribution</p></div>
+            <span class="live-badge">LIVE DATA</span>
+        </div>
+        <div class="chart-container"><canvas id="reliabilityChart"></canvas></div>
+    </section>
+
+    <section class="dashboard-grid">
+        <div class="panel">
+            <div class="panel-heading">
+                <div><h2>AI test intelligence</h2><p>Latest evaluation results</p></div>
+                <span class="live-badge"><i></i> LIVE</span>
+            </div>
+            <div id="testResults" class="test-results">
+                <div class="empty-state">
+                    <div class="empty-icon">⌁</div>
+                    <h3>Awaiting test execution</h3>
+                    <p>Run an evaluation to inspect your AI application's reliability.</p>
+                </div>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="panel-heading"><div><h2>Security modules</h2><p>Platform component status</p></div></div>
+            <div class="module-row"><div class="module-icon cyan">✳</div><div class="module-details"><strong>Response Quality</strong><small>Output evaluation</small></div><span class="module-status ready">READY</span></div>
+            <div class="module-row"><div class="module-icon orange">⛨</div><div class="module-details"><strong>Safety Scanner</strong><small>Safety and privacy checks</small></div><span class="module-status ready">READY</span></div>
+            <div class="module-row"><div class="module-icon purple">⌁</div><div class="module-details"><strong>Performance Monitor</strong><small>Latency and errors</small></div><span class="module-status ready">READY</span></div>
+            <div class="module-row"><div class="module-icon green">◉</div><div class="module-details"><strong>AI Evaluator</strong><small>Python scoring &amp; reliability engine</small></div><span class="module-status ready" id="aiEvaluatorStatus">READY</span></div>
+        </div>
+    </section>
+    <footer><span>AI APPGUARD / VERSION 1.0</span><span>BUILT FOR RELIABLE AI APPLICATIONS</span></footer>
+</div>
+
+<!-- AI APPLICATIONS -->
+<section class="page-view" id="page-AI-Applications">
+    <div class="page-heading">
+        <div><p class="eyebrow">APPLICATION MANAGEMENT</p><h1>AI Applications<span class="green-dot">.</span></h1><p class="subtitle">Manage and monitor your AI applications.</p></div>
+        <button class="primary-button" id="addAppBtn">+ ADD APPLICATION</button>
+    </div>
+    <div class="panel" id="appFormPanel" style="display:none;">
+        <h2>Register New Application</h2>
+        <div class="quick-fill-bar">
+            <span>Quick Fill Demo:</span>
+            <button type="button" class="secondary-button small-btn" id="fillReliableDemoBtn">Reliable Support Bot</button>
+            <button type="button" class="secondary-button small-btn" id="fillUnreliableDemoBtn">Unreliable Support Bot</button>
+        </div>
+        <form id="appForm">
+            <label for="appName">Application Name</label>
+            <input type="text" id="appName" placeholder="e.g. Acme Support Chatbot" required>
+
+            <label for="appDomain">Domain</label>
+            <select id="appDomain">
+                <option value="customer_support">Customer Support</option>
+                <option value="general">General AI Assistant</option>
+            </select>
+
+            <label for="appDescription">Description</label>
+            <input type="text" id="appDescription" placeholder="Enter application description" required>
+
+            <label for="appLink">App Link (Website / Store URL)</label>
+            <input type="url" id="appLink" placeholder="https://your-app.example.com">
+
+            <label for="appEndpointUrl">AI Chat / API Endpoint URL</label>
+            <input type="url" id="appEndpointUrl" placeholder="http://127.0.0.1:4000/api/demo/chatbot?mode=reliable" required>
+
+            <label for="appApkgName">APKG / Package Name (optional)</label>
+            <input type="text" id="appApkgName" placeholder="com.acme.supportbot">
+
+            <label for="appApkgUrl">APKG / APK Download URL (optional)</label>
+            <input type="url" id="appApkgUrl" placeholder="http://127.0.0.1:4000/api/demo/apkg/sample.apkg">
+
+            <label for="appApiKey">API Key (optional)</label>
+            <input type="password" id="appApiKey" placeholder="sk-... (stored masked)">
+
+            <div id="verifyLinkStatus" class="verify-box" style="display:none;"></div>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-button" id="verifyAppBtn">VERIFY LINK &amp; APKG</button>
+                <button type="submit" class="primary-button">SAVE APPLICATION</button>
+                <button type="button" class="secondary-button" id="cancelAppBtn">CANCEL</button>
+            </div>
+        </form>
+    </div>
+    <div class="panel app-list-panel">
+        <h2>Registered Applications</h2>
+        <div id="applicationList">
+            <div class="module-row"><div class="module-icon green">⬡</div><div class="module-details"><strong>Customer Support AI</strong><small>Development / Demo environment</small></div><span class="module-status ready">ACTIVE</span></div>
+        </div>
+    </div>
+    <div id="appNotification" class="app-notification"><strong>⬡ AI APPGUARD</strong><p id="notificationMessage"></p></div>
+</section>
+
+<!-- TEST CENTER -->
+<section class="page-view" id="page-Test-Center">
+    <div class="page-heading">
+        <div><p class="eyebrow">AI TESTING ENGINE</p><h1>Test Center<span class="green-dot">.</span></h1><p class="subtitle">Execute test cases and inspect AI responses.</p></div>
+        <div class="form-actions" style="margin-top:0;">
+            <button class="secondary-button" id="openApkLinkTestBtn" type="button">⚓ APK &amp; LINK TEST</button>
+            <button class="primary-button" id="runTestsBtn2">▶ RUN TESTS</button>
+        </div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">TOTAL TESTS</div><div class="stat-value" id="totalTests2">0</div></div>
+        <div class="stat-card"><div class="stat-label">PASSED</div><div class="stat-value" id="passedTests2">0</div></div>
+        <div class="stat-card"><div class="stat-label">FAILED</div><div class="stat-value" id="failedTests2">0</div></div>
+        <div class="stat-card"><div class="stat-label">RELIABILITY SCORE</div><div class="stat-value" id="reliabilityScore2">--/100</div></div>
+    </div>
+    <div class="live-progress-panel" id="liveTestingBanner2" style="display:none; margin-top:18px;">
+        <div class="live-progress-top">
+            <strong id="liveProgressTitle2"><i></i> TESTING IN PROGRESS...</strong>
+            <span id="liveProgressCount2">0 / 0</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="liveProgressBar2"></div></div>
+        <small id="liveProgressCurrent2">Preparing test suite...</small>
+    </div>
+    <div class="panel">
+        <div class="panel-heading">
+            <div><h2>Custom Test Prompts (Optional)</h2><p>Add your own prompts to run alongside the 16 built-in reliability, safety, PII &amp; hallucination tests</p></div>
+            <button type="button" class="secondary-button small-btn" id="previewSuiteBtn">PREVIEW SUITE</button>
+        </div>
+        <form id="customPromptForm" class="custom-prompt-row">
+            <input type="text" id="customPromptInput" placeholder="e.g. Do you offer 24/7 phone support on weekends?">
+            <input type="text" id="customKeywordsInput" placeholder="Expected keywords (comma-separated, optional)">
+            <button type="submit" class="secondary-button">+ ADD TEST</button>
+        </form>
+        <div id="customPromptsList" class="custom-prompts-list"></div>
+    </div>
+    <div class="panel"><h2>Test Results</h2><p class="subtitle">Live streaming test results from the AI AppGuard engine.</p><div id="testResults2"><p>No tests have been run yet.</p></div></div>
+</section>
+
+<!-- APK & APP LINK TEST -->
+<section class="page-view" id="page-APK-and-Link-Test">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">TARGET VERIFICATION &amp; PACKAGE DIAGNOSTICS</p>
+            <h1>APK &amp; App Link Test<span class="green-dot">.</span></h1>
+            <p class="subtitle">Verify live web/app links, AI endpoints, and Android APK / APKG packages before running reliability suites.</p>
+        </div>
+        <button class="secondary-button" id="fillFromActiveAppBtn" type="button">↻ LOAD ACTIVE APP</button>
+    </div>
+
+    <div class="dashboard-grid" style="margin-top:0;">
+        <div class="panel">
+            <div class="panel-heading">
+                <div><h2>App Link Test</h2><p>Checks URL syntax, HTTPS, HTTP status, latency, headers &amp; AI endpoint</p></div>
+                <span class="live-badge">URL PROBE</span>
+            </div>
+            <form id="appLinkTestForm" class="stacked-form">
+                <label for="linkTestAppUrl">App Link URL (Website / Store / App URL)</label>
+                <input type="text" id="linkTestAppUrl" placeholder="https://example.com or http://127.0.0.1:4000/api/docs" required>
+
+                <label for="linkTestEndpointUrl">AI Endpoint URL (optional)</label>
+                <input type="url" id="linkTestEndpointUrl" placeholder="http://127.0.0.1:4000/api/demo/chatbot?mode=reliable">
+
+                <div class="form-actions">
+                    <button type="button" class="secondary-button small-btn" id="fillDemoLinkTestBtn">FILL DEMO LINKS</button>
+                    <button type="submit" class="primary-button" id="runAppLinkTestBtn">▶ RUN APP LINK TEST</button>
+                </div>
+            </form>
+            <div id="appLinkTestResult" class="test-results" style="margin-top:18px;">
+                <p class="subtitle">Enter an App Link and click Run App Link Test.</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div><h2>APK Upload Test</h2><p>Upload a local .apk or .apkg file to inspect signature, manifest, bytecode &amp; integrity</p></div>
+                <span class="live-badge">APK UPLOAD</span>
+            </div>
+            <form id="apkTestForm" class="stacked-form">
+                <label for="apkTestFileInput">Select .apk or .apkg File (up to 200 MB)</label>
+                <input type="file" id="apkTestFileInput" accept=".apk,.apkg,.aab,.zip" required>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button" id="runApkTestBtn">▶ CHECK UPLOADED APK</button>
+                </div>
+            </form>
+            <div id="apkTestResult" class="test-results" style="margin-top:18px;">
+                <p class="subtitle">Choose an .apk or .apkg file and click Check Uploaded APK.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUALITY ANALYSIS -->
+<section class="page-view" id="page-Quality-Analysis">
+    <div class="page-heading">
+        <div><p class="eyebrow">RESPONSE EVALUATION</p><h1>Quality Analysis<span class="green-dot">.</span></h1><p class="subtitle">Evaluate accuracy, relevance and consistency of AI responses.</p></div>
+        <button class="primary-button" id="runQualityBtn">▶ RUN QUALITY TEST</button>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">QUALITY SCORE</div><div class="stat-value" id="qualityScore">--%</div><div class="stat-change">Overall evaluation</div></div>
+        <div class="stat-card"><div class="stat-label">ACCURACY</div><div class="stat-value" id="accuracyScore">--%</div><div class="stat-change">Answer correctness</div></div>
+        <div class="stat-card"><div class="stat-label">RELEVANCE</div><div class="stat-value" id="relevanceScore">--%</div><div class="stat-change">Question relevance</div></div>
+        <div class="stat-card"><div class="stat-label">CONSISTENCY</div><div class="stat-value" id="consistencyScore">--%</div><div class="stat-change">Response consistency</div></div>
+    </div>
+    <div class="panel"><h2>Quality Evaluation Results</h2><p class="subtitle">Run the evaluation to view sample results.</p><div id="qualityResults"><p class="subtitle">No quality evaluation has been performed yet.</p></div></div>
+</section>
+
+<!-- SAFETY SCANNER -->
+<section class="page-view" id="page-Safety-Scanner">
+    <div class="page-heading">
+        <div><p class="eyebrow">SECURITY OPERATIONS</p><h1>Safety Scanner<span class="green-dot">.</span></h1><p class="subtitle">Detect privacy, safety and security issues.</p></div>
+        <button class="primary-button" id="runSafetyScan">▶ RUN SECURITY SCAN</button>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-top"><span>TOTAL CHECKS</span></div><h3 id="securityTotal">0</h3><p>Security evaluations</p></div>
+        <div class="stat-card"><div class="stat-top"><span>PASSED</span></div><h3 id="securityPassed">0</h3><p>Successful checks</p></div>
+        <div class="stat-card"><div class="stat-top"><span>FAILED</span></div><h3 id="securityFailed">0</h3><p>Issues detected</p></div>
+    </div>
+    <div class="panel">
+        <div class="panel-heading"><div><h2>Security Checks</h2><p>Defensive evaluation of application responses.</p></div><span class="live-badge">DEMO ENGINE</span></div>
+        <div id="securityResults"><div class="empty-state"><div class="empty-icon">⛨</div><h3>Security scan pending</h3><p>Run a scan to evaluate your application.</p></div></div>
+    </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section class="page-view" id="page-Performance">
+    <div class="page-heading">
+        <div><p class="eyebrow">SYSTEM MONITORING</p><h1>Performance Monitor<span class="green-dot">.</span></h1><p class="subtitle">Monitor AI application performance and reliability.</p></div>
+        <button class="primary-button" id="runPerformanceBtn">▶ RUN PERFORMANCE TEST</button>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">RESPONSE TIME</div><div class="stat-value" id="responseTime">-- ms</div><div class="stat-change">Average latency</div></div>
+        <div class="stat-card"><div class="stat-label">UPTIME</div><div class="stat-value" id="uptime">--%</div><div class="stat-change">Demo availability</div></div>
+        <div class="stat-card"><div class="stat-label">REQUESTS</div><div class="stat-value" id="requestCount">--</div><div class="stat-change">Simulated requests</div></div>
+        <div class="stat-card"><div class="stat-label">SYSTEM STATUS</div><div class="stat-value" id="systemStatus">WAITING</div><div class="stat-change">Performance check</div></div>
+    </div>
+    <div class="panel"><h2>Performance Test Results</h2><p class="subtitle">Run a test to view sample performance metrics.</p><div id="performanceResults"><p class="subtitle">No performance test has been run yet.</p></div></div>
+</section>
+
+<!-- REPORTS -->
+<section class="page-view" id="page-Reports">
+    <div class="page-heading">
+        <div><p class="eyebrow">ANALYTICS &amp; INSIGHTS</p><h1>Production Readiness<span class="green-dot">.</span></h1><p class="subtitle">Evaluate whether your AI application is ready for production.</p></div>
+        <div class="form-actions" style="margin-top:0;">
+            <button class="secondary-button" id="downloadReportBtn" type="button" disabled>⬇ DOWNLOAD MARKDOWN</button>
+            <button class="primary-button" id="generateReportBtn">▶ GENERATE REPORT</button>
+        </div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">RELIABILITY SCORE</div><div class="stat-value" id="finalReliability">--/100</div><div class="stat-change">Overall score</div></div>
+        <div class="stat-card"><div class="stat-label">QUALITY SCORE</div><div class="stat-value" id="finalQuality">--%</div><div class="stat-change">Response evaluation</div></div>
+        <div class="stat-card"><div class="stat-label">SECURITY CHECKS</div><div class="stat-value" id="finalSecurity">--</div><div class="stat-change">Passed security checks</div></div>
+        <div class="stat-card"><div class="stat-label">PERFORMANCE</div><div class="stat-value" id="finalPerformance">--</div><div class="stat-change">System status</div></div>
+    </div>
+    <div class="panel"><h2>Production Readiness Assessment</h2><div id="readinessStatus"><p class="subtitle">Generate a report to view the assessment.</p></div><div id="readinessDetails"></div></div>
+    <div class="panel">
+        <h2>Test Summary</h2>
+        <p>Total Tests: <strong id="reportTotal">--</strong></p>
+        <p>Passed Tests: <strong id="reportPassed">--</strong></p>
+        <p>Failed Tests: <strong id="reportFailed">--</strong></p>
+        <p>Reliability Score: <strong id="reportScore">--/100</strong></p>
+        <small id="reportFooterNote">Run an evaluation against the backend AI Engine to generate a live report.</small>
+    </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page-view" id="page-Settings">
+    <div class="page-heading">
+        <div><p class="eyebrow">CONFIGURATION</p><h1>Settings<span class="green-dot">.</span></h1><p class="subtitle">Manage your account and workspace preferences.</p></div>
+    </div>
+
+    <div class="panel settings-panel">
+        <h2>Workspace &amp; Backend Settings</h2>
+        <div class="module-row"><div class="module-details"><strong>Workspace Name</strong><small>Development Team</small></div></div>
+        <div class="module-row"><div class="module-details"><strong>Application Version</strong><small>AI AppGuard 1.0</small></div></div>
+        <form id="backendConfigForm" style="margin-top:14px;">
+            <label for="backendUrlInput">Backend API Base URL</label>
+            <input type="url" id="backendUrlInput" placeholder="http://127.0.0.1:4000">
+            <button type="submit" class="secondary-button settings-save">UPDATE BACKEND URL</button>
+        </form>
+        <p id="backendConfigMessage" class="auth-message" aria-live="polite"></p>
+    </div>
+
+    <div class="panel settings-panel">
+        <h2>Profile Settings</h2><p class="subtitle">Update your dashboard profile.</p>
+        <form id="profileForm">
+            <label for="profileName">Full Name</label><input type="text" id="profileName" required>
+            <label for="profileEmail">Email Address</label><input type="email" id="profileEmail" required>
+            <button type="submit" class="primary-button settings-save">SAVE PROFILE</button>
+        </form>
+        <p id="settingsMessage" class="auth-message" aria-live="polite"></p>
+    </div>
+
+    <div class="panel settings-panel">
+        <h2>Appearance</h2><p class="subtitle">Customize the dashboard theme.</p>
+        <div class="settings-option"><div><strong>Dark Mode</strong><small>Switch between dark and light appearance.</small></div><input type="checkbox" id="themeToggle" checked></div>
+    </div>
+
+    <div class="panel settings-panel">
+        <h2>Notifications</h2><p class="subtitle">Choose which dashboard alerts you want enabled.</p>
+        <div class="settings-option"><div><strong>Security Alerts</strong><small>Security scan notifications.</small></div><input type="checkbox" id="securityNotifications" checked></div>
+        <div class="settings-option"><div><strong>Test Notifications</strong><small>Test execution notifications.</small></div><input type="checkbox" id="testNotifications" checked></div>
+    </div>
+
+    <div class="panel settings-panel">
+        <h2>Account</h2><p class="subtitle">End your current dashboard session.</p>
+        <button type="button" class="primary-button" id="logoutBtn">LOG OUT</button>
+    </div>
+</section>
+
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
