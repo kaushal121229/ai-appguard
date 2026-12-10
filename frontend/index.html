@@ -63,19 +63,18 @@
                     required
                 >
 
-                <label for="registerDOB">Date of Birth</label>
+                <label for="registerDOB">Date of Birth (optional)</label>
                 <input
                     type="date"
                     id="registerDOB"
-                    required
                 >
 
                 <label for="registerPassword">Password</label>
                 <input
                     type="password"
                     id="registerPassword"
-                    placeholder="At least 8 characters"
-                    minlength="8"
+                    placeholder="At least 6 characters"
+                    minlength="6"
                     autocomplete="new-password"
                     required
                 >
@@ -95,6 +94,8 @@
                     </label>
                 </div>
 
+                <p id="registerMessage" class="auth-message" role="status" aria-live="polite"></p>
+
                 <button
                     type="submit"
                     class="primary-button auth-button"
@@ -106,7 +107,6 @@
             <p class="auth-switch">Already have a profile?
                 <button type="button" id="showLogin">Sign In</button>
             </p>
-            <p id="registerMessage" class="auth-message" role="status" aria-live="polite"></p>
         </div>
 
         <p class="auth-demo-note">

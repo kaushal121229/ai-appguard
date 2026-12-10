@@ -172,6 +172,7 @@ footer { display:flex; justify-content:space-between; gap:10px; color:#536873; f
 .auth-switch { text-align:center; margin-top:22px; color:var(--muted); font-size:12px; }
 .auth-switch button { border:none; background:transparent; color:var(--green); font-weight:700; margin-left:5px; }
 .auth-message { color:var(--green); font-size:12px; margin-top:15px; line-height:1.6; }
+.auth-message.error { color:#ff7979; }
 .auth-demo-note { color:var(--muted); font-size:10px; line-height:1.6; text-align:center; margin-top:25px; }
 
 /* Settings */

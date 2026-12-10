@@ -94,11 +94,11 @@ function createAuthRouter(db) {
         error: { code: 'VALIDATION_ERROR', message: 'Please provide a valid email address.' },
       });
     }
-    if (!password || password.length < 8) {
+    if (!password || password.length < 6) {
       return res.status(400).json({
         ok: false,
-        message: 'Password must be at least 8 characters.',
-        error: { code: 'VALIDATION_ERROR', message: 'Password must be at least 8 characters.' },
+        message: 'Password must be at least 6 characters.',
+        error: { code: 'VALIDATION_ERROR', message: 'Password must be at least 6 characters.' },
       });
     }
     if (!termsAccepted) {
