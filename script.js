@@ -1840,26 +1840,62 @@ async function openDashboard(profile) {
     populateDiagnosticInputsFromActiveApp();
 }
 
+const STATIC_USERS_KEY = "appguard_static_users";
+
+function getStaticUsers() {
+    try {
+        return JSON.parse(localStorage.getItem(STATIC_USERS_KEY)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function saveStaticUsers(users) {
+    localStorage.setItem(STATIC_USERS_KEY, JSON.stringify(users));
+}
+
+function setAuthMessage(el, text, isError = false) {
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle("error", Boolean(isError));
+}
+
 function showAuthScreen() {
     if (!appShell || !authScreen) return;
 
     appShell.classList.remove("authenticated");
     authScreen.style.display = "flex";
 
+    if (loginPanel) loginPanel.style.display = "block";
+    if (registerPanel) registerPanel.style.display = "none";
+
     setToken("");
     saveProfile(null);
 
     if (loginForm) loginForm.reset();
     if (registerForm) registerForm.reset();
-    if (loginMessage) loginMessage.textContent = "";
-    if (registerMessage) registerMessage.textContent = "";
+    setAuthMessage(loginMessage, "", false);
+    setAuthMessage(registerMessage, "", false);
+}
+
+const termsLink = document.getElementById("termsLink");
+if (termsLink) {
+    termsLink.addEventListener("click", event => {
+        event.preventDefault();
+        setAuthMessage(
+            registerMessage,
+            "AI AppGuard processes your test configurations locally in this workspace.",
+            false
+        );
+    });
 }
 
 if (showRegister) {
     showRegister.addEventListener("click", () => {
         if (loginPanel) loginPanel.style.display = "none";
         if (registerPanel) registerPanel.style.display = "block";
-        if (loginMessage) loginMessage.textContent = "";
+        setAuthMessage(loginMessage, "", false);
+        setAuthMessage(registerMessage, "", false);
     });
 }
 
@@ -1867,7 +1903,8 @@ if (showLogin) {
     showLogin.addEventListener("click", () => {
         if (registerPanel) registerPanel.style.display = "none";
         if (loginPanel) loginPanel.style.display = "block";
-        if (registerMessage) registerMessage.textContent = "";
+        setAuthMessage(registerMessage, "", false);
+        setAuthMessage(loginMessage, "", false);
     });
 }
 
@@ -1877,16 +1914,20 @@ if (registerForm) {
         const submitButton = registerForm.querySelector('button[type="submit"]');
         const name = document.getElementById("registerName")?.value.trim();
         const email = document.getElementById("registerEmail")?.value.trim().toLowerCase();
-        const dob = document.getElementById("registerDOB")?.value;
+        const dob = document.getElementById("registerDOB")?.value || "";
         const password = document.getElementById("registerPassword")?.value;
         const termsAccepted = document.getElementById("termsAccepted")?.checked;
 
-        if (!name || !email || !dob || !password) {
-            if (registerMessage) registerMessage.textContent = "Please complete all fields.";
+        if (!name || !email || !password) {
+            setAuthMessage(registerMessage, "Please complete name, email, and password.", true);
+            return;
+        }
+        if (password.length < 6) {
+            setAuthMessage(registerMessage, "Password must be at least 6 characters.", true);
             return;
         }
         if (!termsAccepted) {
-            if (registerMessage) registerMessage.textContent = "Please accept the Terms and Conditions.";
+            setAuthMessage(registerMessage, "Please accept the Terms and Conditions.", true);
             return;
         }
 
@@ -1896,21 +1937,37 @@ if (registerForm) {
         }
 
         try {
-            const res = await apiRequest("/api/auth/register", {
-                method: "POST",
-                body: JSON.stringify({ name, email, dob, password, termsAccepted })
-            });
-            const user = res.user || res.data?.user;
-            const token = res.token || res.data?.token;
+            let user;
+            let token;
+            try {
+                const res = await apiRequest("/api/auth/register", {
+                    method: "POST",
+                    body: JSON.stringify({ name, email, dob, password, termsAccepted })
+                });
+                user = res.user || res.data?.user;
+                token = res.token || res.data?.token;
+                setAuthMessage(registerMessage, res.message || "Account created! Opening dashboard...", false);
+            } catch (err) {
+                if (isStaticPagesHost() && !err.status) {
+                    const users = getStaticUsers();
+                    if (users.some(u => u.email === email)) {
+                        throw new Error("An account with this email already exists. Please sign in.");
+                    }
+                    user = { id: `usr_${Date.now()}`, name, email, dob };
+                    users.push({ ...user, password });
+                    saveStaticUsers(users);
+                    token = "static_demo_token";
+                    setAuthMessage(registerMessage, "Account created in static demo mode! Opening dashboard...", false);
+                } else {
+                    throw err;
+                }
+            }
+
             setToken(token);
             saveProfile(user);
-
-            if (registerMessage) {
-                registerMessage.textContent = res.message || "Account created! Opening dashboard...";
-            }
-            setTimeout(() => openDashboard(user), 250);
+            setTimeout(() => openDashboard(user), 150);
         } catch (error) {
-            if (registerMessage) registerMessage.textContent = error.message;
+            setAuthMessage(registerMessage, error.message, true);
         } finally {
             if (submitButton) {
                 submitButton.disabled = false;
@@ -1928,7 +1985,7 @@ if (loginForm) {
         const submitButton = loginForm.querySelector('button[type="submit"]');
 
         if (!email || !password) {
-            if (loginMessage) loginMessage.textContent = "Enter your email and password.";
+            setAuthMessage(loginMessage, "Enter your email and password.", true);
             return;
         }
 
@@ -1938,19 +1995,36 @@ if (loginForm) {
         }
 
         try {
-            const res = await apiRequest("/api/auth/login", {
-                method: "POST",
-                body: JSON.stringify({ email, password })
-            });
-            const user = res.user || res.data?.user;
-            const token = res.token || res.data?.token;
+            let user;
+            let token;
+            try {
+                const res = await apiRequest("/api/auth/login", {
+                    method: "POST",
+                    body: JSON.stringify({ email, password })
+                });
+                user = res.user || res.data?.user;
+                token = res.token || res.data?.token;
+                setAuthMessage(loginMessage, "Signed in successfully.", false);
+            } catch (err) {
+                if (isStaticPagesHost() && !err.status) {
+                    const users = getStaticUsers();
+                    const found = users.find(u => u.email === email && u.password === password);
+                    if (!found) {
+                        throw new Error("Invalid email or password (no matching static account found).");
+                    }
+                    user = { id: found.id, name: found.name, email: found.email, dob: found.dob };
+                    token = "static_demo_token";
+                    setAuthMessage(loginMessage, "Signed in (static demo mode).", false);
+                } else {
+                    throw err;
+                }
+            }
+
             setToken(token);
             saveProfile(user);
-
-            if (loginMessage) loginMessage.textContent = "Signed in successfully.";
-            setTimeout(() => openDashboard(user), 200);
+            setTimeout(() => openDashboard(user), 150);
         } catch (error) {
-            if (loginMessage) loginMessage.textContent = error.message;
+            setAuthMessage(loginMessage, error.message, true);
         } finally {
             if (submitButton) {
                 submitButton.disabled = false;
@@ -1998,7 +2072,7 @@ if (quickDemoAuthBtn) {
             saveProfile(user);
             await openDashboard(user);
         } catch (err) {
-            if (loginMessage) loginMessage.textContent = err.message;
+            setAuthMessage(loginMessage, err.message, true);
         } finally {
             quickDemoAuthBtn.disabled = false;
             quickDemoAuthBtn.textContent = "⚡ QUICK DEMO ACCESS";
